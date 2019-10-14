@@ -1,7 +1,7 @@
 # Add a user account
 1. Get the new user umich uniqname and uid. To obtain the uid run
 
-    `ssh login-course.engin.umich.edu id -u`
+    `ssh <uniqname>@login-course.engin.umich.edu id -u`
 
 2. Create a new zfs filesystem for the new user
 
