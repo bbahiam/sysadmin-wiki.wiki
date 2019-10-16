@@ -17,7 +17,8 @@ This is a procedure on how to set up the GPU server L-188 Electra. The idea is t
 
 - [ ] Install some basic packages
 ```
-    apt install vim
+    apt install vim ipython ipython3
+```
 
 - [ ] Install [zfs-auto-snapshot](https://github.com/zfsonlinux/zfs-auto-snapshot)
 ```
