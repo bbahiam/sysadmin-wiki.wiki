@@ -1,0 +1,44 @@
+# L-188 Electra installation procedure
+
+This is a procedure on how to set up the GPU server L-188 Electra. The idea is to continuously update it to reflect all changes made to the system.
+
+- [ ] Install Ubuntu on ZFSs using [this guide](https://github.com/zfsonlinux/zfs/wiki/Ubuntu-18.04-Root-on-ZFS)
+
+- [ ] Take a snapshot before/after every step!
+
+- [ ] Set up hook for `apt` to create snapshots before installing
+
+- [ ] Update system
+
+    `# apt update && apt dist-upgrade`
+
+- [ ] Set up `etckeeper`([1](https://wiki.archlinux.org/index.php/Etckeeper), [2](https://help.ubuntu.com/lts/serverguide/etckeeper.html)).
+      It tracks `/etc/` using `git`
+
+- [ ] Install some basic packages
+```
+    apt install vim
+
+- [ ] Install [zfs-auto-snapshot](https://github.com/zfsonlinux/zfs-auto-snapshot)
+```
+    # apt install zfs-auto-snapshot
+```
+Possible alternative solutions to be considered are [sanoid](https://github.com/jimsalterjrs/sanoid), [zfsnap](https://github.com/zfsnap/zfsnap), [znapzend](https://github.com/oetiker/znapzend).
+
+- [ ] Set up NVIDIA ecosystem based on 
+      [this guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
+      While following the guide:
+    - **Always** use the *package manager* installation route.
+    - **DO NOT** install from `.run` files, as it will make *a lot* harder to keep the system up to date.
+
+    Test the installation.
+
+- [ ] Install X:
+    
+```
+    # apt install xorg
+    # mount --rbind /dev  /mnt/dev
+```
+
+- [ ] Install matlab
+- [ ] Install tensor flow
