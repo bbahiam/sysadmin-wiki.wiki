@@ -1,0 +1,1 @@
+- Commit to `etckeeper` when changing configuration files
