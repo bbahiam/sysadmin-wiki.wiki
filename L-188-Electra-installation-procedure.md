@@ -1,12 +1,13 @@
-# L-188 Electra installation procedure
-
 This is a procedure on how to set up the GPU server L-188 Electra. The idea is to continuously update it to reflect all changes made to the system.
 
 - [ ] Install Ubuntu on ZFSs using [this guide](https://github.com/zfsonlinux/zfs/wiki/Ubuntu-18.04-Root-on-ZFS)
 
 - [ ] Take a snapshot before/after every step!
 
-- [ ] Set up hook for `apt` to create snapshots before installing
+- [ ] Set up hook for `apt` to create snapshots before installing new packages
+```
+    # echo 'DPkg::Pre-Install-Pkgs {"/sbin/zfs snapshot -r rpool/ROOT/ubuntu@apt-get_$(date '+%Y-%m-%d-%H%M%S')";};' > /etc/apt/conf.d/snapshot
+```
 
 - [ ] Update system
 
@@ -38,8 +39,13 @@ Possible alternative solutions to be considered are [sanoid](https://github.com/
     
 ```
     # apt install xorg
-    # mount --rbind /dev  /mnt/dev
 ```
 
 - [ ] Install matlab
+
+Install `matlab-support` to create links to the matlab installation:
+```
+    # apt install matlab-support
+```
+
 - [ ] Install tensor flow
