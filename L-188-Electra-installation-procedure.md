@@ -5,8 +5,9 @@ This is a procedure on how to set up the GPU server L-188 Electra. The idea is t
 - [ ] Take a snapshot before/after every step!
 
 - [ ] Set up hook for `apt` to create snapshots before installing new packages
+TODO: use zfs-auto-snapshot
 ```
-    # echo 'DPkg::Pre-Install-Pkgs {"/sbin/zfs snapshot -r rpool/ROOT/ubuntu@apt-get_$(date '+%Y-%m-%d-%H%M%S')";};' > /etc/apt/conf.d/snapshot
+    # echo 'DPkg::Pre-Install-Pkgs {"/zfs-auto- -r rpool/ROOT/ubuntu@apt-get_$(date '+%Y-%m-%d-%H%M%S')";};' > /etc/apt/conf.d/snapshot
 ```
 
 - [ ] Update system
