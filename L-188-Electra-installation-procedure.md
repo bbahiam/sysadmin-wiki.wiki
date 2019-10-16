@@ -5,6 +5,7 @@ This is a procedure on how to set up the GPU server L-188 Electra. The idea is t
     **HINT**: set-up the ssh server before the final reboot https://linux-audit.com/audit-and-harden-your-ssh-configuration/
 
 - [ ] Take a snapshot before/after every step!
+- [ ] Set up `ufw` firewall
 
 - [ ] Set up hook for `apt` to create snapshots before installing new packages
 TODO: use zfs-auto-snapshot
