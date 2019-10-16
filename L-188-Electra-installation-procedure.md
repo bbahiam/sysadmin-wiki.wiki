@@ -45,6 +45,7 @@ Possible alternative solutions to be considered are [sanoid](https://github.com/
     # apt install xorg
 ```
 
+- [ ] Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 - [ ] Install matlab
     
     Use a [matlab docker container!](https://www.mathworks.com/help/cloudcenter/ug/matlab-deep-learning-container-on-dgx.html)
