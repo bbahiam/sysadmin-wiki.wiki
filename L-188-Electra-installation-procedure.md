@@ -2,6 +2,8 @@ This is a procedure on how to set up the GPU server L-188 Electra. The idea is t
 
 - [ ] Install Ubuntu on ZFSs using [this guide](https://github.com/zfsonlinux/zfs/wiki/Ubuntu-18.04-Root-on-ZFS)
 
+    **HINT**: set-up the ssh server before the final reboot https://linux-audit.com/audit-and-harden-your-ssh-configuration/
+
 - [ ] Take a snapshot before/after every step!
 
 - [ ] Set up hook for `apt` to create snapshots before installing new packages
@@ -14,7 +16,7 @@ TODO: use zfs-auto-snapshot
 
     `# apt update && apt dist-upgrade`
 
-- [ ] Set up `etckeeper`([1](https://wiki.archlinux.org/index.php/Etckeeper), [2](https://help.ubuntu.com/lts/serverguide/etckeeper.html)).
+- [ ] Set up `etckeeper`([1](https://wiki.archlinux.org/index.php/Etckeeper),[2](https://help.ubuntu.com/lts/serverguide/etckeeper.html),[3](https://www.digitalocean.com/community/tutorials/how-to-manage-etc-with-version-control-using-etckeeper-on-centos-7)).
       It tracks `/etc/` using `git`
 
 - [ ] Install some basic packages
