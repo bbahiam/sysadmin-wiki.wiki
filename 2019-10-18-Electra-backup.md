@@ -1,0 +1,31 @@
+External HDs for backup were connected and mapped to /dev/sdc and /dev/sdd.
+
+1. Wipe factory partition tables
+```
+  # sgdisk --zap-all /dev/sdc
+  # sgdisk --zap-all /dev/sdd
+```
+2. Create new partitions
+```
+  # sgdisk -n1:1M: /dev/sdc
+  # sgdisk -n1:1M: /dev/sdd
+```
+3. Format to XFS, to mirror the RAID format (
+```
+  # mkfs.xfs -f /dev/sdc1
+  # mkfs.xfs -f /dev/sdd1
+```
+`-f` is needed because the disks came formatted from factory
+
+4. Mounted new partition and create directories for replication
+```
+  # mount /dev/sdc1 /media/bk1
+  # mount /dev/sdd1 /media/bk2
+  # mkdir /media/bk1/RAID1storage
+  # mkdir /media/bk2/RAID1storage
+```
+
+5. dump and restore the file system to both drives in parallel
+```
+  # nohup bash -c "xfsdump -l0 -J - /dev/sdb1 | tee >(xfsrestore -J - /media/bk1/RAID1storage/) >(xfsrestore -J - /media/bk2/RAID1storage/) >/dev/null" &
+```
