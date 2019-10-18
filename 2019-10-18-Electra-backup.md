@@ -1,3 +1,5 @@
+# RAID array (data) backup
+
 External HDs for backup were connected and mapped to /dev/sdc and /dev/sdd.
 
 1. Wipe factory partition tables
