@@ -2,7 +2,13 @@
 
 External HDs for backup were connected and mapped to /dev/sdc and /dev/sdd.
 
-1. Wipe factory partition tables
+0. Set backup target to read-only
+
+```
+   # mount -o remount,ro /media/RAID1storage
+``` 
+
+1. Wipe factory partition tables on the new drives
 ```
   # sgdisk --zap-all /dev/sdc
   # sgdisk --zap-all /dev/sdd
@@ -27,7 +33,21 @@ External HDs for backup were connected and mapped to /dev/sdc and /dev/sdd.
   # mkdir /media/bk2/RAID1storage
 ```
 
-5. dump and restore the file system to both drives in parallel
+5. `dump` and `restore` the file system to both drives in parallel
 ```
   # nohup bash -c "xfsdump -l0 -J - /dev/sdb1 | tee >(xfsrestore -J - /media/bk1/RAID1storage/) >(xfsrestore -J - /media/bk2/RAID1storage/) >/dev/null" &
+```
+
+7. Audit backup using hashdeep
+
+ Generate file hashes
+```
+   # cd /media && hashdeep -lr RAID1storage/ > ~/RAID1storage_hashdeep.txt &
+```
+ Audit backups and originial file system
+
+``` 
+   # cd /media/bk1 && hashdeep -j0 -vv -lark ~/RAID1storage_hashdeep.txt RAID1storage/ > ~/bk1_audit.txt &
+   # cd /media/bk2 && hashdeep -j0 -vv -lark ~/RAID1storage_hashdeep.txt RAID1storage/ > ~/bk2_audit.txt &
+   # cd /media && hashdeep -j0 -vv -lark ~/RAID1storage_hashdeep.txt RAID1storage/ > ~/RAID1storage_audit.txt &
 ```
