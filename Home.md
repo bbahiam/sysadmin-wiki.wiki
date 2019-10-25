@@ -13,6 +13,6 @@
 
 4. Delegate zfs permission to create snapshots
 
-    `sudo zfs allow <uniqname> snapshot spinners/home/<uniqname>`
+    `sudo zfs allow <uniqname> snapshot,rollback spinners/home/<uniqname>`
 
 
