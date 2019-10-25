@@ -7,10 +7,6 @@ This is a procedure on how to set up the GPU server L-188 Electra. The idea is t
 - [ ] Take a snapshot before/after every step!
 - [ ] Set up `ufw` firewall
 
-- [ ] Set up hook for `apt` to create snapshots before installing new packages
-TODO: use zfs-auto-snapshot
-```
-
 - [ ] Update system
 
     `# apt update && apt dist-upgrade`
@@ -28,6 +24,8 @@ TODO: use zfs-auto-snapshot
     # apt install zfs-auto-snapshot
 ```
 Possible alternative solutions to be considered are [sanoid](https://github.com/jimsalterjrs/sanoid), [zfsnap](https://github.com/zfsnap/zfsnap), [znapzend](https://github.com/oetiker/znapzend).
+
+- [ ] Set up hook for `apt` to create snapshots before installing new packages
 
 - [ ] Set up NVIDIA ecosystem based on 
       [this guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html).
