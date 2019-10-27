@@ -35,18 +35,12 @@ Possible alternative solutions to be considered are [sanoid](https://github.com/
 
     Test the installation.
 
-- [ ] Install X:
-    
-```
-    # apt install xorg
-```
-
 - [ ] Install [docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+- [ ] Install [nvidia-container-runtime](https://github.com/NVIDIA/nvidia-container-runtime)
 - [ ] Install matlab
     
     Use a [matlab docker container!](https://www.mathworks.com/help/cloudcenter/ug/matlab-deep-learning-container-on-dgx.html)
-
-Install `matlab-support` to create links to the matlab installation:
+ If not using the docker container, install `matlab-support` to create links to the matlab installation:
 ```
     # apt install matlab-support
 ```
