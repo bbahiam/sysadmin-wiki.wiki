@@ -40,7 +40,7 @@ Possible alternative solutions to be considered are [sanoid](https://github.com/
 - [ ] Install matlab
     
     Use a [matlab docker container!](https://www.mathworks.com/help/cloudcenter/ug/matlab-deep-learning-container-on-dgx.html)
- If not using the docker container, install `matlab-support` to create links to the matlab installation:
+ If not using the docker container, install in user `matlab` account. Install `matlab-support` to create links to the matlab installation:
 ```
     # apt install matlab-support
 ```
