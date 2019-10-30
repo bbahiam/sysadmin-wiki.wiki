@@ -2,7 +2,10 @@ The backup is comprised of two identical packages containing:
 - One 8TB external hard drive
 - One 250GB SSD 
 
-![backup_1](/img/IMG_20191025_193325320.jpg)
+Backup 1                           | Backup 2
+:---------------------------------:|:---------------------------------:
+[[img/IMG_20191025_193325320.jpg]] | [[img/IMG_20191025_193503618.jpg]]
+
 # Instructions to reproduce backup
 ## RAID array (data) backup
 
