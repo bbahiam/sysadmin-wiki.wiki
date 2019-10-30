@@ -1,13 +1,32 @@
 The backup is comprised of two identical packages containing:
 - One 8TB external hard drive
-- One 250GB SSD 
+- One 250GB SSD
 
 Backup 1                           | Backup 2
 :---------------------------------:|:---------------------------------:
 [[img/IMG_20191025_193325320.jpg]] | [[img/IMG_20191025_193503618.jpg]]
 
+```
+$ ls -lh /mnt/bk
+total 80G
+-r--r--r-- 1 root root  218 Oct 20 16:50 bk1_audit.txt
+drwxr-xr-x 9 root root  140 Oct 20 00:11 RAID1storage
+-r--r--r-- 1 root root   92 Oct 20 01:23 RAID1storage_hashdeep.sha256
+-r--r--r-- 1 root root 1.1G Oct 20 00:46 RAID1storage_hashdeep.txt
+-r--r--r-- 1 root root  79G Oct 20 02:04 root.dump0
+-r--r--r-- 1 root root   77 Oct 20 18:47 root.dump0.sha256
+```
+
 # Instructions to reproduce backup
-## RAID array (data) backup
+
+## System backup
+Just do a `dd` of the disks, e.g.
+```
+   dd if="/dev/disk/by-id/<original-disk-id>" of="/dev/disk/by-id/<backup-disk-id>"
+```
+be careful to not write to the original disk while doing this. The best way is to set the filesystem to read only mode, i.e. by booting in recovery mode. 
+
+## RAID array (user data) backup
 
 External HDs for backup were connected and mapped to /dev/sdc and /dev/sdd.
 
