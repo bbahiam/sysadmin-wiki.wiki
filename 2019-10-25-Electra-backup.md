@@ -2,7 +2,8 @@ The backup is comprised of two identical packages containing:
 - One 8TB external hard drive
 - One 250GB SSD 
 
-#Instructions to reproduce backup
+![backup_1](/img/IMG_20191025_193325320.jpg)
+# Instructions to reproduce backup
 ## RAID array (data) backup
 
 External HDs for backup were connected and mapped to /dev/sdc and /dev/sdd.
