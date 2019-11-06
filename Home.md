@@ -1,18 +1,34 @@
 # Add a user account
-1. Get the new user umich uniqname and uid. To obtain the uid run
+1. Get the new user umich uniqname and uid. To obtain the uid and other info run
 
-    `ssh <uniqname>@login-course.engin.umich.edu id -u`
+    `ldapsearch -x -D -W    -b'uid=<uniqname>,ou=People,dc=umich,dc=edu' -h ldap.umich.edu -p 389 -Z`
+
+This will query the U of M directory for info on that uniqname.
 
 2. Create a new zfs filesystem for the new user
 
     `sudo zfs create spinners/home/<uniqname>`
 
-3. Create the user account
+3. Create the user account with a random password
+
+Generate a random password with
+
+    `apg`
+
+Create the account
 
     `sudo adduser <uniqname> --uid <uid> --ingroup a2srl`
 
-4. Delegate zfs permission to create snapshots
+Expire the password so that it has to be changed on the first login
+    
+    `sudo passwd --expire <uniqname>`
 
-    `sudo zfs allow <uniqname> snapshot,rollback spinners/home/<uniqname>`
+ Add the user to extra groups. `ssh` is required for ssh access
+    
+    `sudo adduser <uniqname> <group>`
 
+4. Copy skeleton files and change ownership
+    
+    `sudo cp -axr /etc/skel/ /home/<uniqname>`
 
+    `sudo chown -R <uniqname>:a2slr /home/<uniqname>`
