@@ -32,3 +32,5 @@ Expire the password so that it has to be changed on the first login
     `sudo cp -axr /etc/skel/ /home/<uniqname>`
 
     `sudo chown -R <uniqname>:a2slr /home/<uniqname>`
+
+5. Send an email to the new user informing that his/hers account was created. Include the password.
