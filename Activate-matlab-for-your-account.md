@@ -1,3 +1,5 @@
+First you should do the activation on the MathWorks website, using the web browser on your PC:
+
 - Access your MathWorks account at https://www.mathworks.com/mwaccount
 
 - Select the license you want to use by clicking on it (usually University of Michigan Full Suite)
@@ -16,7 +18,9 @@
 | Computer Login Name | `<uniqname>`      |
 | Activation Label    | `<any label to identify this computer to yourself>` |
 
-- Press continue. It will download a license file. You do not need it.
+- Press continue. It will show a list of next steps. Just ignore it.
+
+The next step is to do the activation on the server side:
 
 - Log in the server via ssh with X11 Forwarding (alternatively use a vnc server)
 
