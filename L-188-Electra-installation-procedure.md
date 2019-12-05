@@ -45,4 +45,6 @@ Possible alternative solutions to be considered are [sanoid](https://github.com/
     # apt install matlab-support
 ```
 
+check .Xauthority file and xauth command for problems using X with sudo -u matlab.
+
 - [ ] Install tensor flow
