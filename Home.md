@@ -7,7 +7,9 @@ This will query the U of M directory for info on that uniqname.
 
 2. Create a new zfs filesystem for the new user
 
+```
     sudo zfs create spinners/home/<uniqname>
+```
 
 3. Create the user account with a random password
 
