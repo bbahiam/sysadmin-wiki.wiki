@@ -14,7 +14,7 @@ This will query the U of M directory for info on that uniqname.
 Generate a random password with
 
 ```
-head -c 9 /dev/urandom | base6
+head -c 9 /dev/urandom | base64
 ```
 
 Create the account
