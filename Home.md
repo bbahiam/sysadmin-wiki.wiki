@@ -27,6 +27,10 @@ Expire the password so that it has to be changed on the first login
     
     ```sudo passwd --expire <uniqname>```
 
+Set the account to inactive if password is not changed within 3 days
+
+    sudo chage -I 3 <uniqname>
+
  Add the user to extra groups. `ssh` is required for ssh access
     
     ```sudo adduser <uniqname> <group>```
