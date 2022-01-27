@@ -39,9 +39,9 @@ Set the account to inactive if password is not changed within 3 days
 
 4. Copy skeleton files and change ownership
     
-    ```sudo cp -axr /etc/skel/ /home/$UNIQNAME```
+    ```sudo rsync -avh /etc/skel/ /home/$UNIQNAME```
 
-    ```sudo chown -R $UNIQNAME:a2slr /home/$UNIQNAME```
+    ```sudo chown -R $UNIQNAME:a2srl /home/$UNIQNAME```
 
 5. Commit changes to `etckeeper`
 
