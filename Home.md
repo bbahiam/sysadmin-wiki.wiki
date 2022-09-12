@@ -54,3 +54,5 @@ Set the account to inactive if password is not changed within 3 days
 # Upgrade distribution
 
 Remember to run `grub-install` when the OS is installed on an SSD but boot is done through an HDD (that's the case for all servers)
+
+Python3.6 is not available on Ubuntu 22.04, it has to be compiled from source: https://stackoverflow.com/questions/72102435/how-to-install-python3-6-on-ubuntu-22-04
