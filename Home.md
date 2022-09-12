@@ -51,3 +51,6 @@ Set the account to inactive if password is not changed within 3 days
 
     echo $PASSWD
 
+# Upgrade distribution
+
+Remember to run `grub-install` when the OS is installed on an SSD but boot is done through an HDD (that's the case for all servers)
