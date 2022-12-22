@@ -1,8 +1,22 @@
+
+## Summary
 For the user data, electra uses a ZFS pool called spinners. The disks are passed through the raid controller. In order to replace a faulty drive, follow these steps
 
 - Create a passthrough for the new drive in the raid controller
 - identify the new disk in /dev/disk/by-id
 - Use zpool replace to replace the faulty disk in the pool
+
+## Required knowledge
+- SSH
+- ZFS (our filesystem with software raid. It uses two commands: `zfs` and `zpool`). 
+
+## Detailed instructions
+All users must be logged out of the machine and no user jobs can be running
+
+For safety, log in electra as root (you may need to copy your SSH pubkey to /root/.ssh/), export the ZFS pool and import it again without mounting any drives
+
+   zpool export spinners
+   zpool import -N spinners
 
 ```
 # raid-controller-cli
