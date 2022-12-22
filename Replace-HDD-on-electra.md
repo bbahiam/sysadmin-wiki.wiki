@@ -16,8 +16,8 @@ All users must be logged out of the machine and no user jobs can be running
 For safety, log in electra as root (you may need to copy your SSH pubkey to /root/.ssh/), export the ZFS pool and import it again without mounting any drives
 
 ```
-#zpool export spinners
-#zpool import -N spinners
+# zpool export spinners
+# zpool import -N spinners
 ```
 ```
 # raid-controller-cli
