@@ -5,7 +5,7 @@ For the user data, electra uses a ZFS pool called spinners. The disks are passed
 - Use zpool replace to replace the faulty disk in the pool
 
 ```
-root@electra:/home/bbahia# raid-controller-cli
+# raid-controller-cli
 
 Copyright (c) 2004-2018 Areca, Inc. All Rights Reserved.
 Areca CLI, Version: 1.15.8, Arclib: 373, Date: May 29 2018( Linux )
