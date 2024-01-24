@@ -1,5 +1,5 @@
 # Add a user account
-0. Define `UNIQNAME=<person's uniqname`
+0. Define `UNIQNAME=<person's uniqname>`
 1. Get the new user umich uniqname and uid. To obtain the uid and other info run
 
     ```ldapsearch -x -D -W    -b"uid=$UNIQNAME,ou=People,dc=umich,dc=edu" -h ldap.umich.edu -p 389 -Z```
