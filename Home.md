@@ -1,11 +1,13 @@
 # Add a user account
+0. Define `UNIQNAME=<person's uniqname`
 1. Get the new user umich uniqname and uid. To obtain the uid and other info run
 
     ```ldapsearch -x -D -W    -b"uid=$UNIQNAME,ou=People,dc=umich,dc=edu" -h ldap.umich.edu -p 389 -Z```
 
 This will query the U of M directory for info on that uniqname.
+⚠️ This service is not available as of Jan 24, 2024. in that case, omit the `--uid $USERID` in step 3
 
-2. Create a new zfs filesystem for the new user
+2. Create a new zfs filesystem for the new user (for aurora and electra, not applicable for waverider
 
 ```
     sudo zfs create spinners/home/$UNIQNAME
