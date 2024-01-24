@@ -10,9 +10,13 @@ This will query the U of M directory for info on that uniqname.
 2. Create a new zfs filesystem for the new user (for aurora and electra, not applicable for waverider)
 
 For electra:
+
 ```sudo zfs create spinners/home/$UNIQNAME```
+
 For aurora:
+
 ```sudo zfs create rpool/USERDATA/home/$UNIQNAME```
+
 For waverider: skip this step as it does not currently use the super awesome zfs file system
 
 3. Create the user account with a random password
