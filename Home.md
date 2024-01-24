@@ -46,15 +46,15 @@ Expire the password so that it has to be changed on the first login
  Add the user to extra groups if needed. E.g., new sysadmins should be add to groups `adm` and `sudo`
     ```sudo adduser <uniqname> <group>```
 
-4. Copy skeleton files and change ownership
+4. (aurora and electra only) Copy skeleton files and change ownership
     
-    ```sudo rsync -avh /etc/skel/ /home/$UNIQNAME```
+    sudo rsync -avh /etc/skel/ /home/$UNIQNAME
 
-    ```sudo chown -R $UNIQNAME:a2srl /home/$UNIQNAME```
+    sudo chown -R $UNIQNAME:a2srl /home/$UNIQNAME
 
-5. Commit changes to `etckeeper`
+5. (electra only) Commit changes to `etckeeper`
 
-    ```sudo etckeeper commit "Add user $UNIQNAME"```
+    sudo etckeeper commit "Add user $UNIQNAME"
 
 6. Send an email to the new user informing that his/hers account was created. Include the password.
 
