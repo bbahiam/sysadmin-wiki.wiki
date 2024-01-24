@@ -11,11 +11,11 @@ This will query the U of M directory for info on that uniqname.
 
 For electra:
 
-```sudo zfs create spinners/home/$UNIQNAME```
+    sudo zfs create spinners/home/$UNIQNAME
 
 For aurora:
 
-```sudo zfs create rpool/USERDATA/home/$UNIQNAME```
+   sudo zfs create rpool/USERDATA/home/$UNIQNAME
 
 For waverider: skip this step as it does not currently use the super awesome zfs file system
 
