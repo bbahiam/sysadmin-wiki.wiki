@@ -41,7 +41,7 @@ echo -e "${PASSWD}\n${PASSWD}" | sudo passwd $UNIQNAME
 
 Expire the password so that it has to be changed on the first login
     
-    ```sudo passwd --expire $UNIQNAME```
+    sudo passwd --expire $UNIQNAME
 
  Add the user to extra groups if needed. E.g., new sysadmins should be add to groups `adm` and `sudo`
     ```sudo adduser <uniqname> <group>```
