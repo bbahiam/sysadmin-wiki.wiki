@@ -15,7 +15,7 @@ For electra:
 
 For aurora:
 
-   sudo zfs create rpool/USERDATA/home/$UNIQNAME
+    sudo zfs create rpool/USERDATA/home/$UNIQNAME
 
 For waverider: skip this step as it does not currently use the super awesome zfs file system
 
@@ -24,7 +24,13 @@ For waverider: skip this step as it does not currently use the super awesome zfs
 
 Create the account
 
-    ```sudo adduser $UNIQNAME --uid $USERID --ingroup a2srl --disabled-login```
+If you set the USERID in step 1:
+
+    sudo adduser $UNIQNAME --uid $USERID --ingroup a2srl --disabled-login
+
+Else:
+
+    sudo adduser $UNIQNAME --ingroup a2srl --disabled-login
 
 Generate a random password with
 
