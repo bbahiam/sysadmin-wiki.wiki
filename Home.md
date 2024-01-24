@@ -7,7 +7,7 @@
 This will query the U of M directory for info on that uniqname.
 ⚠️ This service is not available as of Jan 24, 2024. in that case, omit the `--uid $USERID` in step 3
 
-2. Create a new zfs filesystem for the new user (for aurora and electra, not applicable for waverider
+2. Create a new zfs filesystem for the new user (for aurora and electra, not applicable for waverider)
 
 ```
     sudo zfs create spinners/home/$UNIQNAME
@@ -31,12 +31,7 @@ Expire the password so that it has to be changed on the first login
     
     ```sudo passwd --expire $UNIQNAME```
 
-Set the account to inactive if password is not changed within 3 days
-
-    sudo chage -I 3 $UNIQNAME
-
- Add the user to extra groups. `ssh` is required for ssh access
-    
+ Add the user to extra groups if needed. E.g., new sysadmins should be add to groups `adm` and `sudo`
     ```sudo adduser <uniqname> <group>```
 
 4. Copy skeleton files and change ownership
